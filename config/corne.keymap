@@ -259,6 +259,31 @@ ZMK_HOLD_TAP(tog_tap,
     bindings = <&tog>, <&kp>;
 )
 
+// ZMK v0.2 can disconnect the active profile directly. Its disconnect callback
+// restarts advertising, so no keystrokes need to be routed to another host.
+#define BT_PROFILE_KEY(name, retry, slot) \
+    ZMK_MACRO(retry, \
+        tap-ms = <1>; \
+        wait-ms = <0>; \
+        bindings = <&macro_wait_time 300 &bt BT_DISC slot>, \
+                   <&macro_wait_time 0 &bt BT_SEL slot>; \
+    ) \
+    ZMK_TAP_DANCE(name, \
+        tapping-term-ms = <200>; \
+        bindings = <&bt BT_SEL slot>, <&retry>; \
+    )
+
+BT_PROFILE_KEY(bt0, retry0, 0)
+BT_PROFILE_KEY(bt1, retry1, 1)
+BT_PROFILE_KEY(bt2, retry2, 2)
+BT_PROFILE_KEY(bt3, retry3, 3)
+
+// System + B: clear only the selected Bluetooth pairing on the third tap.
+ZMK_TAP_DANCE(bt_clear,
+    tapping-term-ms = <200>;
+    bindings = <&none>, <&none>, <&bt BT_CLR>;
+)
+
 // triple tap: system reset
 // allows for resetting left half even if the right half isn't connected
 // The right half handles RB5 locally in peripheral-reset/peripheral_reset.c.
@@ -326,7 +351,7 @@ ZMK_LAYER(nav,
 
 ZMK_LAYER(func,
      // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-          &bt BT_CLR    &kp F12       &kp F7        &kp F8        &kp F9        OCR_TEXT          &kp C_BRI_UP  &kp C_PREV    &kp C_VOL_UP  &kp C_NEXT    ___           &bt BT_CLR
+          ___           &kp F12       &kp F7        &kp F8        &kp F9        OCR_TEXT          &kp C_BRI_UP  &kp C_PREV    &kp C_VOL_UP  &kp C_NEXT    ___           ___
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
           ___           &hml LGUI F11 &hml LALT F4  &hml LSHFT F5 &hml LCTRL F6 SCRNSHOT          &kp C_BRI_DN  DSK_PREV      VOL_DOWN      DSK_NEXT      ___           ___
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
@@ -362,7 +387,7 @@ ZMK_LAYER(nav2,
 
 ZMK_LAYER(system,
      // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-          ___           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR        ___           ___           ___           ___           ___           ___
+          ___           &bt0          &bt1          &bt2          &bt3          &bt_clear         ___           ___           ___           ___           ___           ___
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
           ___           ___           ___           ___           ___           &bootloader       &bootloader   ___           ___           ___           ___           ___
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
