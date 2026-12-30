@@ -12,6 +12,8 @@
 #define COMBO_HOOK require-prior-idle-ms = <250>;
 
 #define COMBO_TERM_FAST 18
+#define COMBO_TERM_PARENS 26  // Home row: also used for < and > on NAV
+#define COMBO_TERM_BRACKETS 35  // Bottom row: also used for braces on NAV
 #define COMBO_TERM_SLOW 30
 #define COMBO_TERM_RAYCAST 50
 
@@ -39,15 +41,15 @@ ZMK_COMBO(bspc,       &kp BSPC,        RT1 RT2,       BSE NAV NUM,         COMBO
 ZMK_COMBO(del,        &kp DEL,         RT2 RT3,       BSE NAV NUM,         COMBO_TERM_FAST)
 
 ZMK_COMBO(wez_leader, &kp LC(A),       RM0 RM1,       BSE,                 COMBO_TERM_FAST)
-ZMK_COMBO(lpar,       HRC_LPAR,        RM1 RM2,       BSE NUM,             COMBO_TERM_FAST)
-ZMK_COMBO(rpar,       HRC_RPAR,        RM2 RM3,       BSE NUM,             COMBO_TERM_FAST)
-ZMK_COMBO(lt,         &kp LT,          RM1 RM2,       NAV,                 COMBO_TERM_FAST)
-ZMK_COMBO(gt,         &kp GT,          RM2 RM3,       NAV,                 COMBO_TERM_FAST)
+ZMK_COMBO(lpar,       HRC_LPAR,        RM1 RM2,       BSE NUM,             COMBO_TERM_PARENS)
+ZMK_COMBO(rpar,       HRC_RPAR,        RM2 RM3,       BSE NUM,             COMBO_TERM_PARENS)
+ZMK_COMBO(lt,         &kp LT,          RM1 RM2,       NAV,                 COMBO_TERM_PARENS)
+ZMK_COMBO(gt,         &kp GT,          RM2 RM3,       NAV,                 COMBO_TERM_PARENS)
 
-ZMK_COMBO(lbkt,       &kp LBKT,        RB1 RB2,       BSE NUM,             COMBO_TERM_FAST)
-ZMK_COMBO(rbkt,       &kp RBKT,        RB2 RB3,       BSE NUM,             COMBO_TERM_FAST)
-ZMK_COMBO(lbrc,       &kp LBRC,        RB1 RB2,       NAV,                 COMBO_TERM_FAST)
-ZMK_COMBO(rbrc,       &kp RBRC,        RB2 RB3,       NAV,                 COMBO_TERM_FAST)
+ZMK_COMBO(lbkt,       &kp LBKT,        RB1 RB2,       BSE NUM,             COMBO_TERM_BRACKETS)
+ZMK_COMBO(rbkt,       &kp RBKT,        RB2 RB3,       BSE NUM,             COMBO_TERM_BRACKETS)
+ZMK_COMBO(lbrc,       &kp LBRC,        RB1 RB2,       NAV,                 COMBO_TERM_BRACKETS)
+ZMK_COMBO(rbrc,       &kp RBRC,        RB2 RB3,       NAV,                 COMBO_TERM_BRACKETS)
 
 ZMK_COMBO(grk,        &sl UC,          RT1 RT3,       BSE NAV NUM,         COMBO_TERM_FAST)
 ZMK_COMBO(cpgrk,      &sls 0,          RT1 RT2 RT3,   BSE NAV NUM,         COMBO_TERM_FAST)
