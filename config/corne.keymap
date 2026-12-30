@@ -261,8 +261,7 @@ ZMK_HOLD_TAP(tog_tap,
 
 // triple tap: system reset
 // allows for resetting left half even if the right half isn't connected
-// if left half isn't connected then there isn't a way to reset with a keypress
-// because the conditional system layer wouldn't be accessible
+// The right half handles RB5 locally in peripheral-reset/peripheral_reset.c.
 ZMK_TAP_DANCE(reset_dance,
     tapping-term-ms = <200>;
     bindings = <&none>, <&none>, <&sys_reset>;
@@ -327,7 +326,7 @@ ZMK_LAYER(nav,
 
 ZMK_LAYER(func,
      // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-          ___           &kp F12       &kp F7        &kp F8        &kp F9        OCR_TEXT          &kp C_BRI_UP  &kp C_PREV    &kp C_VOL_UP  &kp C_NEXT    ___           ___
+          &bt BT_CLR    &kp F12       &kp F7        &kp F8        &kp F9        OCR_TEXT          &kp C_BRI_UP  &kp C_PREV    &kp C_VOL_UP  &kp C_NEXT    ___           &bt BT_CLR
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
           ___           &hml LGUI F11 &hml LALT F4  &hml LSHFT F5 &hml LCTRL F6 SCRNSHOT          &kp C_BRI_DN  DSK_PREV      VOL_DOWN      DSK_NEXT      ___           ___
      // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤

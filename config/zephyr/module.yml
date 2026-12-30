@@ -1,0 +1,3 @@
+name: corne-peripheral-reset
+build:
+  cmake: peripheral-reset
